@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f8">
+    <title>Rundown — live chat</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/chat.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Rundown home">
+          <span class="brand-mark" aria-hidden="true">r</span>
+          <span>rundown</span>
+        </a>
+        <div class="connection" aria-live="polite">
+          <span id="connection-indicator" class="connection-indicator" aria-hidden="true"></span>
+          <span id="connection-label">Connecting…</span>
+        </div>
+      </header>
+
+      <section class="chat-card" aria-label="Live chat">
+        <div class="chat-heading">
+          <div>
+            <p class="eyebrow">A little room for conversation</p>
+            <h1>Live chat</h1>
+            <p class="subtitle">Messages are shared with everyone in this room.</p>
+          </div>
+          <div class="room-badge"><span aria-hidden="true">✳</span> Open room</div>
+        </div>
+
+        <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions">
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true">✦</span>
+            <p>It’s quiet in here.</p>
+            <span>Say hello to get things started.</span>
+          </div>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <label class="name-field">
+            <span class="sr-only">Your name</span>
+            <input id="username" name="username" maxlength="32" autocomplete="nickname" placeholder="Your name" required>
+          </label>
+          <label class="message-field">
+            <span class="sr-only">Write a message</span>
+            <textarea id="message-input" name="message" rows="1" maxlength="2000" placeholder="Write a message…" required></textarea>
+          </label>
+          <button id="send-button" class="send-button" type="submit" aria-label="Send message" disabled>
+            <span aria-hidden="true">↑</span>
+          </button>
+          <p class="composer-hint">Press Enter to send <span aria-hidden="true">·</span> Shift + Enter for a new line</p>
+        </form>
+      </section>
+      <footer>Made for good conversations.</footer>
+    </main>
+  </body>
+</html>
